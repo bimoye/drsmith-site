@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Order received | Dr. Smith</title>
+<meta name="description" content="Your Dr. Smith website order has been received.">
+<link rel="icon" href="./icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="container nav">
+  <a class="mark" href="./"><img src="./icon-180.png" alt="" width="40" height="40"><span>Dr. Smith</span></a>
+</header>
+<main id="main" class="container doc">
+  <h1>Thanks, your order is in.</h1>
+  <p class="updated">Order <b id="oid">received</b></p>
+  <h2>What happens next</h2>
+  <ul>
+    <li>I start on your design and text you when the first version is ready.</li>
+    <li>You get a private preview link to look at, and two rounds of changes.</li>
+    <li>When you're happy, the rest is due and your site goes live.</li>
+  </ul>
+  <p>Questions? Text 682-559-8160 or email DrSmithwebsite@gmail.com, and mention your order number.</p>
+  <p><a class="btn" href="./">Back to the home page</a></p>
+</main>
+<script>
+{
+  const o = new URLSearchParams(location.search).get('o');
+  if (o && /^DS-\d{8}-[A-Z0-9]{6}$/.test(o)) document.getElementById('oid').textContent = o;
+}
+</script>
+</body>
+</html>

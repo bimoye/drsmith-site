@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a website | Dr. Smith</title>
+<meta name="description" content="Order a one-page website from Dr. Smith. Send your photos and details, pick a plan and pay the deposit online.">
+<link rel="canonical" href="https://drsmith.vercel.app/order.html">
+<link rel="icon" href="./icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./order.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="container nav">
+  <a class="mark" href="./"><img src="./icon-180.png" alt="" width="40" height="40"><span>Dr. Smith</span></a>
+  <nav class="links" aria-label="Main"><a href="./#prices">Prices</a><a class="btn" href="sms:+16825598160">Text 682-559-8160</a></nav>
+</header>
+
+<main id="main" class="container order">
+  <div class="order-head">
+    <h1>Order your website</h1>
+    <p class="lead">Send your photos and details, pick a plan and pay half to start. I text you when the first design is ready.</p>
+  </div>
+
+  <p class="notice" id="setup-note" hidden>Online ordering opens soon. Until then, text 682-559-8160 or email DrSmithwebsite@gmail.com to order.</p>
+
+  <form id="order" class="order-grid" novalidate>
+    <div class="col">
+      <fieldset>
+        <legend>Your shop</legend>
+        <div class="field"><label for="shop">Shop name</label><input id="shop" name="shop" required maxlength="120" autocomplete="organization"></div>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" required maxlength="120" autocomplete="name"></div>
+        <div class="two">
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required maxlength="30" autocomplete="tel"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="about">About the shop</label><textarea id="about" name="about" rows="4" required maxlength="2000" aria-describedby="about-hint"></textarea><small id="about-hint">What you sell, where you are, your hours and what makes you different.</small></div>
+        <div class="field"><label for="site">What the website should do</label><textarea id="site" name="site" rows="4" required maxlength="2000" aria-describedby="site-hint"></textarea><small id="site-hint">For example: get people to call, show the menu, take bookings. Add any colours or sites you like.</small></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Photos</legend>
+        <label class="drop" for="photos">
+          <span class="drop-title">Add up to 8 photos</span>
+          <span class="drop-hint">Storefront, products, inside the shop, your logo. They're shrunk on your phone before upload.</span>
+          <input id="photos" name="photos" type="file" accept="image/*" multiple>
+        </label>
+        <ul class="thumbs" id="thumbs" aria-live="polite"></ul>
+      </fieldset>
+    </div>
+
+    <div class="col">
+      <fieldset>
+        <legend>Pick a plan</legend>
+        <div class="plans-pick">
+          <label class="pick"><input type="radio" name="plan" value="design" required><span><b>Design only</b><em>$150</em><small>A custom design with two rounds of changes, delivered as files.</small></span></label>
+          <label class="pick"><input type="radio" name="plan" value="publish" checked><span><b>Built and published</b><em>$350</em><small>Everything in design only, put live on your own address.</small></span></label>
+        </div>
+        <p class="bump" id="bump">Going from design only to built and published adds $200.</p>
+        <label class="check"><input type="checkbox" name="maint" value="1" checked><span>Maintenance, $25 a month from launch. Hosting, updates and fixes, cancel any time.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Add-ons</legend>
+        <label class="check"><input type="checkbox" name="addon" value="motion"><span>Animated or 3D background, +$100</span></label>
+        <label class="check"><input type="checkbox" name="addon" value="page"><span>Extra location or page, +$75</span></label>
+        <label class="check"><input type="checkbox" name="addon" value="rush"><span>Rush, live in 3 days, +$50</span></label>
+        <p class="fine">Domain names are billed at cost, about $15 a year.</p>
+      </fieldset>
+
+      <div class="total" aria-live="polite">
+        <p><span>Website total</span><b id="t-total">$350</b></p>
+        <p><span>Due today, half</span><b id="t-due">$175</b></p>
+        <p class="fine" id="t-monthly">Then $25 a month from launch.</p>
+        <label class="check"><input type="checkbox" name="agree" required><span>I agree to the <a class="link" href="./terms.html" target="_blank" rel="noopener">terms</a> and <a class="link" href="./privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+        <button class="btn btn--wide" type="submit" id="pay">Pay the deposit</button>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </div>
+  </form>
+</main>
+
+<footer class="container foot">
+  <nav aria-label="Footer"><a href="./">Home</a><a href="./privacy.html">Privacy policy</a><a href="./terms.html">Terms</a><a href="mailto:DrSmithwebsite@gmail.com">Email</a></nav>
+  <p>Websites for local shops, Houston. © 2026 Dr. Smith.</p>
+</footer>
+
+<script>
+{
+  const PRICES = { design: 150, publish: 350, motion: 100, page: 75, rush: 50, maint: 25 };
+  const form = document.getElementById('order'), status = document.getElementById('status'), pay = document.getElementById('pay');
+  const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 });
+  function totals() {
+    const fd = new FormData(form);
+    let t = PRICES[fd.get('plan')] || 0;
+    for (const a of fd.getAll('addon')) t += PRICES[a] || 0;
+    document.getElementById('t-total').textContent = money(t);
+    document.getElementById('t-due').textContent = money(t / 2);
+    document.getElementById('t-monthly').textContent = fd.get('maint') ? 'Then $25 a month from launch.' : 'No monthly plan.';
+    document.getElementById('bump').hidden = fd.get('plan') !== 'design';
+  }
+  form.addEventListener('change', totals); totals();
+
+  // photos: shrink each to 1600px JPEG on the device so the upload stays small
+  const files = [];
+  const thumbs = document.getElementById('thumbs');
+  async function shrink(file) {
+    const img = await createImageBitmap(file);
+    const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82));
+  }
+  document.getElementById('photos').addEventListener('change', async (e) => {
+    for (const f of [...e.target.files]) {
+      if (files.length >= 8) break;
+      if (!f.type.startsWith('image/')) continue;
+      try { const b = await shrink(f); files.push(b); const li = document.createElement('li'); const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(b); li.append(im); thumbs.append(li); } catch {}
+    }
+    e.target.value = '';
+  });
+
+  // is online ordering set up yet?
+  fetch('./api/order').then((r) => r.json()).then((j) => { if (!j.ready) { document.getElementById('setup-note').hidden = false; pay.disabled = true; } })
+    .catch(() => { document.getElementById('setup-note').hidden = false; pay.disabled = true; });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    pay.disabled = true; status.textContent = 'Sending your order…';
+    const fd = new FormData(form); fd.delete('photos');
+    files.forEach((b, i) => fd.append('photo', b, `photo-${i + 1}.jpg`));
+    try {
+      const r = await fetch('./api/order', { method: 'POST', body: fd });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'Something went wrong');
+      location.href = j.checkoutUrl || `./order-thanks.html?o=${encodeURIComponent(j.orderId)}&pay=later`;
+    } catch (err) {
+      status.textContent = `${err.message}. Please try again, or text 682-559-8160.`;
+      pay.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
