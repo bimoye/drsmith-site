@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Smith: websites for local shops</title>
+<meta name="description" content="Custom one-page websites for local shops, built from your real photos, prices and reviews. Starter prices from $150.">
+<link rel="icon" href="./icon-180.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Poster Sequence · genre: editorial · theme: Grid, restyled by request: Geist, deep teal and coral, rounded · job: hire · draw: manual
+ * hero: Poster, the head hung from column 1 running onto an ultramarine field that holds the icon · nav: edge-aligned, wordmark and the text action · footer: mast · imagery: none, the icon and the type carry it · signature: the price list set at poster scale, the starter price in the mark red
+ * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R4 V4 · weakest: S, a service page with no work shown yet; the Smoke Box concept is named in words and the slot waits for a screenshot */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* restyle: deep teal field, coral mark, soft mint-grey paper, Geist, rounded */
+:root {
+  --color-paper: oklch(97.4% 0.006 170); --color-paper-2: oklch(93.6% 0.012 170); --color-paper-3: oklch(90% 0.014 170);
+  --color-ink: oklch(20% 0.025 200); --color-ink-2: oklch(34% 0.025 200); --color-muted: oklch(48% 0.02 200);
+  --color-rule: oklch(88% 0.012 170);
+  --color-accent: oklch(40% 0.075 190); --color-accent-ink: oklch(98% 0.004 170); --color-focus: oklch(55% 0.17 35);
+  --color-field: oklch(32% 0.06 195); --color-field-ink: oklch(97.5% 0.006 170);
+  --color-mark: oklch(66% 0.17 35); --color-mark-ink: oklch(20% 0.025 200);
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 22px; --radius-pill: 999px; --tracking-display: -0.04em;
+}
+
+h1, h2, h3 { font-weight: 700; letter-spacing: var(--tracking-display); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); height: 76px; }
+.mark { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: var(--color-ink); }
+.mark img { width: 40px; height: 40px; }
+.mark span { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); letter-spacing: -0.02em; }
+.mark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+
+.btn { display: inline-flex; align-items: center; height: 52px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font-weight: 500; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-ink-2); }
+.btn:active { background: var(--color-ink); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.link { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; font-weight: 500; transition: color var(--dur-short) var(--ease-out); }
+.link:hover { color: var(--color-mark); }
+.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: calc(100svh - 76px); }
+.hero .copy { padding: var(--space-3xl) var(--space-2xl) var(--space-3xl) 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-lg); }
+.hero h1 { font-size: clamp(3.5rem, 8vw, 8rem); line-height: 0.92; letter-spacing: -0.045em; max-width: 9ch; }
+.hero .lead { color: var(--color-ink-2); max-width: 30ch; }
+.hero .field { background: var(--color-field); color: var(--color-field-ink); display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-xl); border-radius: 32px; margin-block: var(--space-xl); }
+.hero .field .glyph { width: min(78%, 360px); height: auto; align-self: flex-start; margin: calc(var(--space-xl) * -0.6) 0 0 calc(var(--space-xl) * -0.6); }
+.hero .field p { font-weight: 500; font-size: var(--text-sm); }
+.hero .field .from { color: var(--color-mark); font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 7vw, 7rem); line-height: 0.9; letter-spacing: -0.04em; }
+
+.prices { padding-block: var(--section-gap); }
+.prices h2 { margin-bottom: var(--space-2xl); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.plan { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper-2); border-radius: var(--radius-card); }
+.plan small { font-weight: 500; color: var(--color-muted); font-size: var(--text-sm); }
+.plan .figure { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 5vw, 5rem); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.plan .figure span { font-size: 0.3em; letter-spacing: 0; font-weight: 400; }
+.plan ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-xs); color: var(--color-ink-2); }
+.plan--pick { background: var(--color-mark); color: var(--color-mark-ink); }
+.plan--pick small, .plan--pick ul { color: var(--color-mark-ink); }
+
+.extras { padding-bottom: var(--section-gap); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); }
+.extras table { width: 100%; border-collapse: collapse; font-size: var(--text-lg); }
+.extras td { padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.extras tr:last-child td { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.extras td:last-child { text-align: right; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.extras .terms { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 56ch; }
+
+.how { background: var(--color-paper-2); padding-block: var(--section-gap-s); border-radius: 40px; width: calc(100% - var(--space-sm) * 2); max-width: var(--container); margin-inline: auto; }
+.how ol { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); counter-reset: s; }
+.how li { counter-increment: s; display: grid; gap: var(--space-sm); }
+.how li::before { content: counter(s); font-family: var(--font-display); font-weight: 700; font-size: var(--text-display); line-height: 0.9; letter-spacing: -0.04em; color: var(--color-field); }
+.how li p { color: var(--color-ink-2); }
+
+.contact { background: var(--color-field); color: var(--color-field-ink); padding-block: var(--section-gap); border-radius: 40px; width: calc(100% - var(--space-sm) * 2); max-width: var(--container); margin: var(--section-gap-s) auto 0; }
+.contact .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.contact h2 { font-size: clamp(3rem, 6vw, 6rem); line-height: 0.92; letter-spacing: -0.045em; max-width: 10ch; }
+.contact .num { font-variant-numeric: tabular-nums; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 3.4vw, 3.25rem); letter-spacing: -0.03em; color: var(--color-field-ink); text-decoration: none; white-space: nowrap; }
+.contact .num:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.contact .num:focus-visible { outline: 2px solid var(--color-field-ink); outline-offset: 4px; }
+.contact p { font-weight: 500; }
+.contact .mail { color: var(--color-field-ink); font-weight: 500; font-size: var(--text-lg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.contact .mail:hover { text-decoration-thickness: 2px; }
+.contact .mail:focus-visible { outline: 2px solid var(--color-field-ink); outline-offset: 4px; }
+.contact .stack { display: grid; gap: var(--space-md); justify-items: start; }
+
+.foot { padding-block: var(--space-3xl) var(--space-xl); }
+.foot .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 13vw, 12rem); line-height: 0.88; letter-spacing: -0.05em; margin: 0; }
+.foot .big span { font-weight: 400; }
+.foot p:not(.big) { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-lg); }
+
+@media (max-width: 60rem) {
+  .hero, .contact .container, .extras { grid-template-columns: minmax(0, 1fr); }
+  .hero .field { min-height: 360px; margin-block: 0 var(--space-xl); }
+  .hero .copy { padding-right: 0; }
+  .plans, .how ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .link { transition: none; } }
+</style>
+</head>
+<body>
+<header class="container nav">
+  <a class="mark" href="#top"><img src="./icon-180.png" alt="" width="40" height="40"><span>Dr. Smith</span></a>
+  <a class="btn" href="sms:+16825598160">Text 682-559-8160</a>
+</header>
+
+<main id="top">
+  <section class="container hero" aria-labelledby="hero-head">
+    <div class="copy">
+      <h1 id="hero-head">Websites for local shops.</h1>
+      <p class="lead">One page, built from your real photos, prices and reviews.</p>
+      <div class="actions">
+        <a class="btn" href="sms:+16825598160">Text me about your shop</a>
+        <a class="link" href="#prices">See the prices</a>
+      </div>
+    </div>
+    <div class="field" aria-hidden="true">
+      <svg class="glyph" viewBox="0 0 1024 1024" aria-hidden="true"><rect x="192" y="236" width="640" height="552" rx="56" fill="none" stroke="currentColor" stroke-width="44"/><line x1="192" y1="368" x2="832" y2="368" stroke="currentColor" stroke-width="44"/><circle cx="276" cy="302" r="20" fill="currentColor"/><circle cx="340" cy="302" r="20" fill="currentColor"/><circle cx="404" cy="302" r="20" fill="currentColor"/><rect x="464" y="442" width="96" height="272" rx="18" fill="currentColor"/><rect x="376" y="530" width="272" height="96" rx="18" fill="currentColor"/></svg>
+      <div>
+        <p>Starter prices, from</p>
+        <p class="from">$150</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container prices" id="prices" aria-labelledby="prices-head">
+    <h2 id="prices-head">Three ways to get online</h2>
+    <div class="plans">
+      <div class="plan">
+        <small>Design only, not published</small>
+        <p class="figure">$150</p>
+        <ul><li>A custom one-page design</li><li>Your photos, hours, prices and links</li><li>Two rounds of changes</li><li>Files you can host anywhere</li></ul>
+      </div>
+      <div class="plan plan--pick">
+        <small>Built and published, most picked</small>
+        <p class="figure">$350</p>
+        <ul><li>Everything in design only</li><li>Live on your own web address</li><li>Tap to call, maps and social links</li><li>Set up so Google can find it</li></ul>
+      </div>
+      <div class="plan">
+        <small>Maintenance</small>
+        <p class="figure">$25<span> a month</span></p>
+        <ul><li>Hosting kept running</li><li>Price, photo and hours updates</li><li>Two small edits a month</li><li>Fixes when something breaks</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container extras" aria-labelledby="extras-head">
+    <h2 id="extras-head">Add-ons</h2>
+    <div>
+      <table>
+        <tbody>
+          <tr><td>Animated or 3D background</td><td>+$100</td></tr>
+          <tr><td>Extra location or page</td><td>+$75</td></tr>
+          <tr><td>Rush, live in 3 days</td><td>+$50</td></tr>
+          <tr><td>Domain name</td><td>At cost, about $15 a year</td></tr>
+        </tbody>
+      </table>
+      <p class="terms">Half to start, half at launch. Once it is paid, the site and the domain are yours.</p>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-head">
+    <div class="container">
+      <h2 id="how-head">From one text to a live site</h2>
+      <ol>
+        <li><h3>Text me</h3><p>Tell me about your shop and send a few photos.</p></li>
+        <li><h3>I design it</h3><p>You see the page and ask for changes, twice.</p></li>
+        <li><h3>It goes live</h3><p>On your own address, ready for phones.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-head">
+    <div class="container">
+      <h2 id="contact-head">Text my number or send me an email.</h2>
+      <div class="stack">
+        <a class="num" href="sms:+16825598160">682-559-8160</a>
+        <a class="mail" href="mailto:DrSmithwebsite@gmail.com">DrSmithwebsite@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container foot">
+  <p class="big" aria-hidden="true">Dr. <span>Smith</span></p>
+  <p>Websites for local shops. Text 682-559-8160 or email DrSmithwebsite@gmail.com.</p>
+</footer>
+</body>
+</html>

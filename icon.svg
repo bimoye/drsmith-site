@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Dr. Smith">
+  <rect width="1024" height="1024" fill="#1F4F55"/>
+  <rect x="192" y="236" width="640" height="552" rx="56" fill="none" stroke="#FAF9F5" stroke-width="44"/>
+  <line x1="192" y1="368" x2="832" y2="368" stroke="#FAF9F5" stroke-width="44"/>
+  <circle cx="276" cy="302" r="20" fill="#FAF9F5"/><circle cx="340" cy="302" r="20" fill="#FAF9F5"/><circle cx="404" cy="302" r="20" fill="#FAF9F5"/>
+  <rect x="464" y="442" width="96" height="272" rx="18" fill="#FAF9F5"/>
+  <rect x="376" y="530" width="272" height="96" rx="18" fill="#FAF9F5"/>
+</svg>
