@@ -95,11 +95,12 @@ export async function POST(request) {
     });
     const s = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', body: form, headers: { authorization: `Bearer ${env('STRIPE_SECRET_KEY')}` } });
     const session = await s.json();
-    if (!s.ok) throw new Error('Stripe');
+    if (!s.ok) { console.error('Stripe checkout failed', s.status, session?.error?.type, session?.error?.code, session?.error?.message); throw new Error(`Stripe: ${session?.error?.message || s.status}`); }
 
     await notify(`New order: ${o.shop}`, `${id}. ${PLAN_NAMES[o.plan]}, total $${total}. Waiting on the $${deposit / 100} deposit.`, 'package');
     return json({ orderId: id, checkoutUrl: session.url });
   } catch (err) {
+    console.error('Order failed', err.message);
     await notify('Order failed', `An order from ${o.shop} could not be saved (${err.message}). Check Vercel logs.`, 'warning');
     return json({ error: 'The order could not be saved' }, 502);
   }
