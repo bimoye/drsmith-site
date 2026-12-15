@@ -95,7 +95,9 @@ function start() {
     ray.setFromCamera(ndc, camera);
     if (ray.ray.intersectPlane(plane, hit) && hit.z > -18) { at.tx = hit.x; at.tz = hit.z; at.last = performance.now(); }
   }
-  addEventListener('pointermove', point, { passive: true }); addEventListener('pointerdown', point, { passive: true });
+  // a finger that turns out to be scrolling is cancelled by the browser before this fires
+  let press = 0; const drop = () => clearTimeout(press);
+  addEventListener('pointermove', point, { passive: true }); addEventListener('pointercancel', drop); addEventListener('pointerdown', (e) => { drop(); if (e.pointerType === 'touch') press = setTimeout(() => point(e), 130); else point(e); }, { passive: true });
 
   function step(dt, now) {
     if (now - at.last > 2600) { at.tx = Math.sin(time * 0.33) * (small ? 2 : 5.2); at.tz = (small ? -5 : -2.2) + Math.cos(time * 0.47) * (small ? 2 : 2.6); } // a slow round when nobody is visiting
