@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://drsmith.vercel.app/">
 <meta property="og:image" content="https://drsmith.vercel.app/icon.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#2E1A36">
+<meta name="theme-color" content="#1d0f23">
 <link rel="icon" href="./icon-180.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,46 +21,39 @@
 <link rel="stylesheet" href="./site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="promo">
-  <div class="container">
-    <span>Refer 3 shops that sign up and get 3 months of maintenance free.</span>
-    <a href="#refer">How referrals work</a>
+<header class="top">
+  <div class="ward" id="ward" role="img" aria-label="A field of small broken websites. They stand up and repair themselves as your pointer passes."></div>
+  <div class="top__shade" aria-hidden="true"></div>
+  <div class="container nav">
+    <a class="mark" href="#top"><img src="./icon-180.png" alt="" width="40" height="40"><span>Dr. Smith</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#repair">Before and after</a>
+      <a href="#prices">Prices</a>
+      <a href="#about">About</a>
+      <a href="./order.html">Order online</a>
+      <a class="btn btn--line" href="sms:+16825598160">Text 682-559-8160</a>
+    </nav>
   </div>
-</div>
-
-<header class="container nav">
-  <a class="mark" href="#main"><img src="./icon-180.png" alt="" width="40" height="40"><span>Dr. Smith</span></a>
-  <nav class="links" aria-label="Main">
-    <a href="#repair">Before and after</a>
-    <a href="#prices">Prices</a>
-    <a href="#about">About</a>
-    <a href="./order.html">Order online</a>
-    <a class="btn" href="sms:+16825598160">Text 682-559-8160</a>
-  </nav>
-</header>
-
-<main id="main">
-  <section class="container hero" aria-labelledby="hero-head">
+  <div class="container hero">
     <div class="copy">
-      <h1 id="hero-head">Websites for local shops.</h1>
-      <p class="lead">One page, built from your real photos, prices and reviews.</p>
+      <h1 id="hero-head">If it’s sick, I fix it.</h1>
+      <p class="lead">One-page websites for local shops, built from your real photos, prices and reviews. From $150.</p>
       <div class="actions">
         <a class="btn" href="sms:+16825598160">Text me about your shop</a>
         <a class="link" href="./order.html">Order online</a>
       </div>
     </div>
-    <div class="field" aria-hidden="true">
-      <svg class="glyph" viewBox="0 0 1024 1024"><rect x="192" y="236" width="640" height="552" rx="56" fill="none" stroke="currentColor" stroke-width="44"/><line x1="192" y1="368" x2="832" y2="368" stroke="currentColor" stroke-width="44"/><circle cx="276" cy="302" r="20" fill="currentColor"/><circle cx="340" cy="302" r="20" fill="currentColor"/><circle cx="404" cy="302" r="20" fill="currentColor"/><rect x="464" y="442" width="96" height="272" rx="18" fill="currentColor"/><rect x="376" y="530" width="272" height="96" rx="18" fill="currentColor"/></svg>
-      <div>
-        <p>Starter prices, from</p>
-        <p class="from">$150</p>
-      </div>
+    <div class="feel" hidden>
+      <p>Try it on this page</p>
+      <div class="feel__pick" role="group" aria-label="Background"><button type="button" data-ward="still" aria-pressed="false">Still</button><button type="button" data-ward="live" aria-pressed="true">3D, +$100</button></div>
     </div>
-  </section>
+  </div>
+</header>
 
+<main id="main">
   <section class="repair" id="repair" aria-labelledby="repair-head">
     <div class="container head">
       <h2 id="repair-head">Scroll to fix a website</h2>
@@ -197,6 +190,8 @@
   <p>Websites for local shops, Houston. © 2026 Dr. Smith.</p>
 </footer>
 
+<script type="module" src="./ward.js"></script>
+<script type="module" src="./glide.js"></script>
 <script>
 {
   // the repair: scroll progress through the track drives --p, which wipes the new site down over the old
