@@ -231,3 +231,14 @@ html:not(.js) .sitebuild .piece { opacity: 1; translate: none; animation: none; 
   .sitebuild .piece { opacity: 1; translate: none; animation: none; }
 }
 .prices-head { margin-bottom: var(--space-2xl); }
+
+/* full-size touch targets */
+.mark, .actions > .link, .foot nav a, .contact .mail { min-height: 44px; }
+.actions > .link, .foot nav a, .contact .mail { display: inline-flex; align-items: center; }
+.foot nav { row-gap: 0; }
+.btn--quiet { height: 44px; }
+/* very small phones: add-on names wrap, prices stay whole */
+.extras > div { min-width: 0; }
+@media (max-width: 24rem) { .extras table { font-size: var(--text-md); } .extras td:first-child { padding-right: var(--space-sm); } .extras td:last-child { white-space: normal; } }
+
+.foot nav a { min-width: 44px; justify-content: center; }

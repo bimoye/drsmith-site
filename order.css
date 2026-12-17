@@ -58,3 +58,7 @@ input:user-invalid, textarea:user-invalid { border-color: var(--color-error); }
   .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { input, textarea, .drop, .pick { transition: none; } }
+
+fieldset, fieldset > *, .col { min-width: 0; }
+.check { min-height: 44px; }
+@media (max-width: 24rem) { fieldset { padding: var(--space-md); } }
